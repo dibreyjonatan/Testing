@@ -17,6 +17,9 @@ int perfect_number(int a) {
     while(i<a) {  \
         if(a%i==0) som+=i ; \
         i++ ; } \
+
         if(a==som) printf("Perfect number\n") ;
+    return som ;     
     }
+
 
