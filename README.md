@@ -4,6 +4,25 @@ Le but de ce répo est de faire les tests unitaires de code en C, Python ou C++
 ### Run Pytest 
 cmd : pytest -vv 
 
+## How to Run Pytest and Coverage 
+#### Step 1- Installing gcovr 
+ > pip install gcovr 
+#### Step 2- Produce *.gcno files  
+To have coverage data, we need to produce the linker file with coverage informations.
+for that we have to use the CFLAGS *-fprofile-arcs* and *-ftest-coverage*.
+
+> gcc -shared -o share/common.so -fprofile-arcs -ftest-coverage *.c
+
+#### Step 3 - Run tests
+> cd tests 
+> pytest -vv
+Running this command will produce *.gcda files.
+#### Step 4 - Obtain coverage report 
+> mkdir ../coverage 
+> gcovr --root .. --txt-summary --html-details ../coverage/index.html 
+### Result
+![coverage_report](docs/coverage_report.png)
+
 ### Useful links
 - Running C unit tests using Pytest 
  link https://p403n1x87.github.io/running-c-unit-tests-with-pytest.html  
