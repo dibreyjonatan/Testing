@@ -1,5 +1,5 @@
 # Testing
-Le but de ce répo est de faire les tests unitaires de code en C, Python ou C++
+The goal of this repo is to provide a guide on how to test C, C++ and Python code.
 
 ### Run Pytest 
 cmd : pytest -vv 
@@ -15,10 +15,13 @@ for that we have to use the CFLAGS *-fprofile-arcs* and *-ftest-coverage*.
 
 #### Step 3 - Run tests
 > cd tests 
+
 > pytest -vv
+
 Running this command will produce *.gcda files.
 #### Step 4 - Obtain coverage report 
 > mkdir ../coverage 
+
 > gcovr --root .. --txt-summary --html-details ../coverage/index.html 
 ### Result
 ![coverage_report](docs/coverage_report.png)
